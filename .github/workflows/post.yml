@@ -3,7 +3,7 @@ name: Wednesday LinkedIn Post
 on:
   schedule:
     # Runs at 9:00 AM every Wednesday (UTC)
-    - cron: '0 9 * * 3'
+    - cron: '0 14 * * 3'
   # Allows you to click "Run workflow" manually in the GitHub UI for testing
   workflow_dispatch:
 
