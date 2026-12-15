@@ -85,6 +85,12 @@ def post_to_linkedin():
         return
 
     print(f"Processing: {quote_data['text'][:30]}...")
+    
+    # 2. Creating image and checking if that was created and in the right directory
+    image_binary = create_quote_image(quote_data['text'], quote_data['author'])
+    if not image_binary or not os.path.exists("linkedin_preview.jpg") or os.path.getsize("linkedin_preview.jpg") == 0:
+        print("Aborting: quote image was not created. No LinkedIn post will be published.")
+        return
 
     # 3. REGISTER UPLOAD (2026 Images Endpoint)
     register_url = "https://api.linkedin.com/rest/images?action=initializeUpload"
@@ -97,15 +103,17 @@ def post_to_linkedin():
     reg_res = requests.post(register_url, headers=HEADERS, json=register_payload)
     
     if reg_res.status_code != 200:
-        print(f"Registration Failed: {reg_res.status_code} - {reg_res.text}")
+        print(f"Abordting: Image Registration Failed: {reg_res.status_code} - {reg_res.text}")
         return
 
     reg_data = reg_res.json()
     upload_url = reg_data['value']['uploadUrl']
     image_urn = reg_data['value']['image']
+    if not upload_url or not image_urn:
+        print("Aborting: missing uploadUrl or image URN from Linkedin")
+        return 
 
-    # 4. UPLOAD IMAGE BINARY
-    image_binary = create_quote_image(quote_data['text'], quote_data['author'])
+    
     # Upload requires only the Bearer token, usually no version header
     upload_res = requests.put(upload_url, data=image_binary, headers={"Authorization": f"Bearer {TOKEN}"})
     
