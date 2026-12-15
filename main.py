@@ -8,7 +8,7 @@ from io import BytesIO
 # 1. CONFIGURATION
 TOKEN = os.environ.get('L_TOKEN')
 AUTHOR_URN = os.environ.get('urn')
-VERSION = "202603" 
+VERSION = "202611" 
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}",
     "LinkedIn-Version": VERSION,
